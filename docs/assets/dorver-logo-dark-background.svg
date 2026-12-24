@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 12 703 762" role="img" aria-labelledby="title">
+  <title id="title">White Dorver mark with a coral door</title>
+  <path fill="#FFFFFF" d="M 10,12 H 371 C 562,12 713,159 713,350 V 402 C 713,581 600,724 426,763 V 637 C 480,598 512,535 512,463 V 323 C 512,226 450,146 372,146 H 172 V 715 L 10,774 Z"/>
+  <path fill="#E86E5A" d="M 172,146 L 315,228 V 639 L 172,715 Z"/>
+  <ellipse fill="#3D1036" cx="289" cy="419.5" rx="10.7" ry="15.5"/>
+</svg>
