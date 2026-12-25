@@ -13,15 +13,18 @@ type Packet = { kind: "action"; action: Action } | { kind: "hello" } | { kind: "
 
 export const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(9)), (byte) => (byte % 36).toString(36)).join("");
 
-function load(): State {
+function load(): State | null {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? "null") as { version: number; state: State } | null;
     if (saved?.version === VERSION && Date.now() - saved.state.startedAt < MAX_AGE) return saved.state;
   } catch { /* Unreadable or blocked storage: start with fresh sample data. */ }
-  return createState(Date.now());
+  return null;
 }
 
-let state = load();
+const saved = load();
+let state = saved ?? createState(Date.now());
+/** What this window did since it asked the others for their state. Null once it has joined them. */
+let early: Action[] | null = [];
 const listeners = new Set<() => void>();
 const channel = new BroadcastChannel(KEY);
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
@@ -34,6 +37,9 @@ function save() {
   } catch { /* Full or blocked storage: the demo goes on in memory. */ }
 }
 
+// Another window may open at any moment: it must find this demo and not start its own.
+if (!saved) save();
+
 function set(next: State) {
   state = next;
   saveTimer ??= setTimeout(save, 300);
@@ -41,6 +47,7 @@ function set(next: State) {
 }
 
 export function dispatch(action: Action) {
+  early?.push(action);
   set(reduce(state, action));
   channel.postMessage({ kind: "action", action } satisfies Packet);
 }
@@ -48,13 +55,23 @@ export function dispatch(action: Action) {
 export const getState = () => state;
 export const reset = () => dispatch({ type: "reset", state: createState(Date.now()) });
 
+/** The first answer to our hello is the running demo: take it over and add what happened here in the meantime. */
+function receive(other: State) {
+  const same = other.startedAt === state.startedAt;
+  if (early && (!saved || other.startedAt > state.startedAt || (same && other.revision >= saved.revision))) {
+    const own = early;
+    early = null;
+    set(own.reduce(reduce, other));
+  } else if (other.startedAt > state.startedAt || (same && other.revision > state.revision)) set(other);
+}
+
 channel.onmessage = ({ data }: MessageEvent<Packet>) => {
   if (data.kind === "action") set(reduce(state, data.action));
   else if (data.kind === "hello") channel.postMessage({ kind: "state", state } satisfies Packet);
-  // The answer to our own hello. The same demo with more changes is the newer one.
-  else if (data.state.startedAt > state.startedAt || (data.state.startedAt === state.startedAt && data.state.revision > state.revision)) set(data.state);
+  else receive(data.state);
 };
 channel.postMessage({ kind: "hello" } satisfies Packet);
+setTimeout(() => { early = null; }, 2000);
 window.addEventListener("pagehide", save);
 
 /** Runs in one visible window at a time: browsers slow down timers of hidden ones. */
