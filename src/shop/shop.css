@@ -1,0 +1,53 @@
+.shop { min-height: 100%; background: var(--page); font-size: 15px; }
+.shop > header { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: min(1120px, 100% - 40px); min-height: 76px; margin: auto; }
+.shop-name { color: inherit; font-size: 22px; font-weight: 600; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
+.shop h1 { font-size: 24px; letter-spacing: -.02em; }
+.shop > header nav { display: flex; align-items: center; gap: 4px; }
+.shop > header nav > a { color: inherit; text-decoration: none; }
+.shop > header nav > a:not(.icon-btn) { padding: 10px; }
+.shop > header nav > a:not(.icon-btn) { color: var(--muted); font-weight: 500; }
+.shop > header nav > a:not(.icon-btn)[aria-current] { color: var(--text); font-weight: 600; }
+.shop > header nav > .icon-btn[aria-current] { background: var(--subtle); }
+.basket-count { position: absolute; top: 0; right: 0; min-width: 17px; padding: 0 4px; border-radius: 99px; background: var(--text); color: var(--page); font-size: 11px; font-weight: 600; line-height: 17px; text-align: center; }
+.shop main { display: grid; justify-items: start; gap: 16px; width: min(1120px, 100% - 40px); margin: auto; padding: 8px 0 110px; }
+.shop-hero { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; width: 100%; margin-bottom: 24px; overflow: hidden; border-radius: 20px; background: #dfe7df; color: #1d1b20; }
+.shop-hero > div { display: grid; justify-items: start; gap: 16px; padding: 32px 48px; }
+.shop-hero h1 { font-size: 36px; line-height: 1.1; }
+.shop-hero img { width: 100%; height: 340px; object-fit: cover; object-position: 50% 78%; }
+.shop-hero .shop-btn { background: #1d1b20; color: #fff; }
+.products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; width: 100%; }
+.products a { display: grid; color: inherit; text-decoration: none; }
+.products img { width: 100%; height: auto; margin-bottom: 12px; border-radius: 16px; }
+.products a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.products b { font-weight: 600; }
+.products span { color: var(--muted); }
+.product { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 340px); gap: 40px; align-items: center; }
+.product img { width: 100%; height: auto; border-radius: 20px; }
+.product div { display: grid; justify-items: start; gap: 14px; }
+.price { font-size: 18px; }
+.shop-btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border: 0; border-radius: 99px; background: var(--text); color: var(--page); font-weight: 600; text-decoration: none; }
+.lines, .order, .total, .account { width: min(560px, 100%); }
+.lines li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.lines img { border-radius: 12px; }
+.lines li > div:nth-child(2) { display: grid; flex: 1; }
+.lines b, .order b { font-weight: 600; }
+.quantity { display: flex; align-items: center; gap: 4px; }
+.quantity > span { min-width: 20px; text-align: center; }
+.total { display: flex; justify-content: space-between; font-size: 18px; }
+.order { padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
+.order ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.order li { padding-top: 8px; border-top: 3px solid var(--border); }
+.order li[aria-current], .order li:has(~ [aria-current]) { border-color: var(--success); color: var(--text); }
+.order li[aria-current] { font-weight: 600; }
+.account { display: grid; grid-template-columns: 130px 1fr; gap: 12px; }
+.account dt { color: var(--muted); }
+.account dd { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .shop-name { font-size: 20px; } .shop > header nav { gap: 0; } .shop > header nav > a:not(.icon-btn) { padding: 10px 6px; } }
+@media (max-width: 860px) {
+  .shop-hero { grid-template-columns: 1fr; }
+  .shop-hero > div { gap: 10px; padding: 24px; }
+  .shop-hero h1 { font-size: 28px; }
+  .shop-hero img { height: 200px; }
+  .products { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .product { grid-template-columns: minmax(0, 440px); gap: 20px; }
+}
